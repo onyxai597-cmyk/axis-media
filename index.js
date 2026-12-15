@@ -10,11 +10,16 @@ const hideSkeleton = () => {
     skeleton.classList.add("skeleton--done");
   }
 };
-window.addEventListener("load", () => {
-  const wait = Math.max(0, 1500 - (performance.now() - startedAt));
-  setTimeout(hideSkeleton, wait);
-});
-setTimeout(hideSkeleton, 2600);
+if (skeleton && sessionStorage.getItem("axis-skeleton")) {
+  skeleton.remove();
+} else if (skeleton) {
+  sessionStorage.setItem("axis-skeleton", "1");
+  window.addEventListener("load", () => {
+    const wait = Math.max(0, 1500 - (performance.now() - startedAt));
+    setTimeout(hideSkeleton, wait);
+  });
+  setTimeout(hideSkeleton, 2600);
+}
 const closeButton = document.querySelector(".page-close");
 if (closeButton) {
   closeButton.addEventListener("click", () => {
