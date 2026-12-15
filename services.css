@@ -1,0 +1,10 @@
+.services{padding:clamp(56px,8vw,80px) 20px;max-width:1200px;margin:0 auto}
+.services__header{text-align:center;margin-bottom:50px}
+.services__title{font-family:"Aref Ruqaa","Google Sans Flex",serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;margin-bottom:12px}
+.services__subtitle{max-width:600px;margin:0 auto}
+.services__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
+.services__card{background:rgba(10,10,10,.88);border:1px solid #1f1f1f;border-radius:8px;padding:30px 24px;transition:border-color .3s ease,transform .3s ease}
+.services__card:hover{border-color:#fff;transform:translateY(-4px)}
+.services__icon{width:48px;height:48px;background:#141414;border:1px solid #27272a;border-radius:6px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.services__card-title{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+.services__card-text{font-size:.95rem;margin:0}
