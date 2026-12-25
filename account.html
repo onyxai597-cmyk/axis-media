@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="حسابك في Axis Media. أنشئ حسابًا أو سجل الدخول.">
+<title>حسابي | Axis Media</title>
+<link rel="stylesheet" href="account.css">
+</head>
+<body>
+<main class="account-shell">
+<a href="index.html" class="account-brand">AXIS MEDIA</a>
+<section class="account-card">
+<div class="account-heading">
+<span>YOUR ACCOUNT</span>
+<h1>حسابك في Axis Media</h1>
+<p>سجل الدخول لمتابعة حسابك، أو أنشئ حسابًا جديدًا.</p>
+</div>
+<div class="account-tabs" role="tablist" aria-label="نوع العملية">
+<button class="account-tab is-active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel">تسجيل الدخول</button>
+<button class="account-tab" id="signup-tab" type="button" role="tab" aria-selected="false" aria-controls="signup-panel">إنشاء حساب</button>
+</div>
+<form id="login-panel" class="account-form" role="tabpanel" aria-labelledby="login-tab">
+<label for="login-email">البريد الإلكتروني</label>
+<input id="login-email" type="email" autocomplete="email" maxlength="254" required>
+<label for="login-password">كلمة المرور</label>
+<input id="login-password" type="password" autocomplete="current-password" minlength="8" required>
+<button class="account-button" type="submit">دخول</button>
+<button id="reset-password" class="account-reset" type="button">نسيت كلمة المرور؟</button>
+</form>
+<form id="signup-panel" class="account-form" role="tabpanel" aria-labelledby="signup-tab" hidden>
+<label for="signup-name">الاسم</label>
+<input id="signup-name" type="text" autocomplete="name" maxlength="80" required>
+<label for="signup-email">البريد الإلكتروني</label>
+<input id="signup-email" type="email" autocomplete="email" maxlength="254" required>
+<label for="signup-password">كلمة المرور</label>
+<input id="signup-password" type="password" autocomplete="new-password" minlength="12" required>
+<p class="account-hint">استخدم كلمة مرور لا تقل عن 12 حرفًا.</p>
+<button class="account-button" type="submit">إنشاء الحساب</button>
+</form>
+<form id="recovery-panel" class="account-form" role="tabpanel" hidden>
+<label for="recovery-password">كلمة المرور الجديدة</label>
+<input id="recovery-password" type="password" autocomplete="new-password" minlength="12" required>
+<p class="account-hint">استخدم كلمة مرور لا تقل عن 12 حرفًا.</p>
+<button class="account-button" type="submit">حفظ كلمة المرور الجديدة</button>
+<button id="cancel-recovery" class="account-reset" type="button">العودة لتسجيل الدخول</button>
+</form>
+<section id="account-session" class="account-session" hidden>
+<h2>أنت مسجل الدخول</h2>
+<p id="account-user"></p>
+<button id="account-logout" class="account-button account-button--secondary" type="button">تسجيل الخروج</button>
+</section>
+<p id="account-message" class="account-message" aria-live="polite"></p>
+<a class="account-back" href="index.html">العودة إلى الموقع</a>
+</section>
+</main>
+<script src="supabase-js.js"></script>
+<script src="supabase-config.js"></script>
+<script src="account.js"></script>
+</body>
+</html>

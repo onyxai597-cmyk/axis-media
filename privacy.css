@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#050505;color:#f4f4f4;font-family:"Tajawal",sans-serif;line-height:1.9}
+a{color:inherit}
+.privacy-shell{width:min(100% - 32px,900px);margin:0 auto;padding:32px 0 70px}
+.privacy-brand{display:block;width:max-content;margin:0 auto 28px;text-decoration:none;font-weight:800;letter-spacing:.12em;direction:ltr}
+.privacy-content{padding:clamp(22px,5vw,48px);border:1px solid #292929;border-radius:14px;background:#0b0b0b}
+.privacy-eyebrow{color:#999;font-size:.75rem;letter-spacing:.2em}
+.privacy-content h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:8px 0}
+.privacy-updated{color:#999;font-size:.88rem;margin:0 0 30px}
+.privacy-content h2{font-size:1.1rem;margin:26px 0 8px}
+.privacy-content p{margin:0;color:#c7c7c7}
+.privacy-content a{text-decoration:underline;text-underline-offset:4px}
+.privacy-back{display:inline-flex;margin-top:34px}

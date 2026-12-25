@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /account.html
+Disallow: /api/
+
+Sitemap: https://axis-media-fawn.vercel.app/sitemap.xml

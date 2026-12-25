@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101010">
+<title>لوحة الإدارة | Axis Media</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main class="admin-shell">
+<header class="admin-header">
+<a href="index.html" class="admin-brand">AXIS MEDIA <span>ADMIN</span></a>
+<a href="index.html" class="admin-back">العودة للموقع</a>
+</header>
+<section class="admin-auth" id="auth-panel">
+<div class="admin-heading">
+<span>SECURE ACCESS</span>
+<h1>تسجيل دخول الإدارة</h1>
+<p>استخدم حساب الإدارة المصرح به.</p>
+</div>
+<div id="config-warning" class="admin-alert" hidden>يجب إعداد بيانات Supabase في ملف supabase-config.js أولًا.</div>
+<form id="admin-login-form" class="admin-login-form">
+<label for="admin-email">البريد الإلكتروني</label>
+<input id="admin-email" type="email" autocomplete="username" required maxlength="254">
+<label for="admin-password">كلمة المرور</label>
+<input id="admin-password" type="password" autocomplete="current-password" required minlength="8">
+<button id="admin-login" class="admin-button" type="submit">تسجيل الدخول</button>
+</form>
+<p id="auth-message" class="admin-message" aria-live="polite"></p>
+</section>
+<section class="admin-dashboard" id="dashboard" hidden>
+<div class="admin-heading">
+<span>CONTROL PANEL</span>
+<h1>إدارة محتوى الموقع</h1>
+<p>إدارة الخدمات ونماذج الأعمال المنشورة على الموقع.</p>
+</div>
+<div class="admin-toolbar">
+<div class="admin-tabs">
+<button class="admin-tab is-active" data-table="services" type="button">الخدمات</button>
+<button class="admin-tab" data-table="projects" type="button">الأعمال</button>
+</div>
+<button id="sign-out" class="admin-button admin-button--secondary" type="button">تسجيل الخروج</button>
+</div>
+<div class="admin-layout">
+<form id="content-form" class="admin-form">
+<input type="hidden" id="record-id">
+<h2 id="form-title">إضافة خدمة</h2>
+<label for="item-title">العنوان</label>
+<input id="item-title" maxlength="120" required>
+<label for="item-category">التصنيف</label>
+<input id="item-category" maxlength="80">
+<label for="item-description">الوصف</label>
+<textarea id="item-description" rows="5" maxlength="700" required></textarea>
+<label for="item-image">رابط الصورة (HTTPS)</label>
+<input id="item-image" type="url" inputmode="url" maxlength="2048">
+<label for="item-link">رابط التفاصيل (HTTPS)</label>
+<input id="item-link" type="url" inputmode="url" maxlength="2048">
+<label class="admin-check"><input id="item-published" type="checkbox" checked> نشر المحتوى على الموقع</label>
+<div class="admin-form-actions">
+<button id="save-content" class="admin-button" type="submit">حفظ المحتوى</button>
+<button id="reset-form" class="admin-button admin-button--secondary" type="button">تفريغ الحقول</button>
+</div>
+<p id="form-message" class="admin-message" aria-live="polite"></p>
+</form>
+<div class="admin-records">
+<h2>المحتوى الحالي</h2>
+<div id="records-list" class="records-list"></div>
+</div>
+</div>
+</section>
+</main>
+<script src="supabase-js.js"></script>
+<script src="supabase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
