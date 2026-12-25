@@ -1,2 +1,2 @@
-window.AXIS_SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-window.AXIS_SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
+window.AXIS_SUPABASE_URL = "https://ypqbmqpdjdbrynoclerv.supabase.co";
+window.AXIS_SUPABASE_ANON_KEY = "sb_publishable_P5eBKYmS90UUNkGQ_VEyJg_eH-8lb0a";
