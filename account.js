@@ -10,13 +10,9 @@ const tabs=document.querySelector(".account-tabs");
 const loginTab=document.getElementById("login-tab");
 const signupTab=document.getElementById("signup-tab");
 let recoveryMode=false;
-if(!url||!key||url.includes("YOUR_")||key.includes("YOUR_")||!window.supabase){
-message.textContent="إعدادات الحساب غير مكتملة بعد.";
-loginTab.disabled=true;
-signupTab.disabled=true;
-return;
-}
-const client=window.supabase.createClient(url,key);
+const configReady=Boolean(url&&key&&!url.includes("YOUR_")&&!key.includes("YOUR_")&&window.supabase);
+const client=configReady?window.supabase.createClient(url,key):null;
+const configMessage="إعدادات الحساب غير مكتملة بعد، لذلك لا يمكن تنفيذ هذه الخطوة الآن.";
 const validEmail=(value)=>value.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
 const validNewPassword=(value)=>value.length>=12&&value.length<=128;
 const setMessage=(text)=>{message.textContent=text;};
@@ -31,7 +27,7 @@ loginTab.classList.toggle("is-active",login);
 signupTab.classList.toggle("is-active",!login);
 loginTab.setAttribute("aria-selected",String(login));
 signupTab.setAttribute("aria-selected",String(!login));
-setMessage("");
+setMessage(configReady?"":configMessage);
 };
 const showRecovery=()=>{
 recoveryMode=true;
@@ -51,10 +47,13 @@ sessionPanel.hidden=false;
 setMessage("");
 document.getElementById("account-user").textContent=user.email||"تم تسجيل الدخول";
 };
+loginTab.disabled=false;
+signupTab.disabled=false;
 loginTab.addEventListener("click",()=>setTab("login"));
 signupTab.addEventListener("click",()=>setTab("signup"));
 loginForm.addEventListener("submit",async(event)=>{
 event.preventDefault();
+if(!client){setMessage(configMessage);return;}
 const button=loginForm.querySelector('button[type="submit"]');
 button.disabled=true;
 setMessage("جاري تسجيل الدخول...");
@@ -77,6 +76,7 @@ button.disabled=false;
 });
 signupForm.addEventListener("submit",async(event)=>{
 event.preventDefault();
+if(!client){setMessage(configMessage);return;}
 const button=signupForm.querySelector('button[type="submit"]');
 button.disabled=true;
 setMessage("جاري إنشاء الحساب...");
@@ -115,6 +115,7 @@ setMessage("اكتب بريدك الإلكتروني أولًا لاستعادة
 document.getElementById("login-email").focus();
 return;
 }
+if(!client){setMessage("إعدادات الحساب غير مكتملة بعد، لذلك لا يمكن إرسال رابط الاستعادة الآن.");return;}
 const button=document.getElementById("reset-password");
 button.disabled=true;
 setMessage("جاري إرسال رابط الاستعادة...");
@@ -133,6 +134,7 @@ button.disabled=false;
 });
 recoveryForm.addEventListener("submit",async(event)=>{
 event.preventDefault();
+if(!client){setMessage(configMessage);return;}
 const button=recoveryForm.querySelector('button[type="submit"]');
 button.disabled=true;
 setMessage("جاري تحديث كلمة المرور...");
@@ -157,13 +159,13 @@ button.disabled=false;
 document.getElementById("cancel-recovery").addEventListener("click",async()=>{
 recoveryMode=false;
 try{
-await client.auth.signOut();
+if(client)await client.auth.signOut();
 }catch{}
 setTab("login");
 });
 document.getElementById("account-logout").addEventListener("click",async()=>{
 try{
-await client.auth.signOut();
+if(client)await client.auth.signOut();
 recoveryMode=false;
 setTab("login");
 setMessage("تم تسجيل الخروج.");
@@ -171,7 +173,8 @@ setMessage("تم تسجيل الخروج.");
 setMessage("تعذر تسجيل الخروج. حاول مرة أخرى.");
 }
 });
-client.auth.onAuthStateChange((event)=>{
+if(!client)setMessage(configMessage);
+if(client)client.auth.onAuthStateChange((event)=>{
 if(event==="PASSWORD_RECOVERY")showRecovery();
 });
 const hashParams=new URLSearchParams(window.location.hash.slice(1));
@@ -181,7 +184,7 @@ recoveryMode=false;
 setTab("login");
 setMessage("رابط الاستعادة غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا.");
 }
-client.auth.getSession().then(({data})=>{
+if(client)client.auth.getSession().then(({data})=>{
 if(recoveryMode)return;
 if(data.session?.user)showSession(data.session.user);
 }).catch(()=>{
