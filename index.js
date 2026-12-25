@@ -1,4 +1,3 @@
-const WHATSAPP_NUMBER = "201155937921";
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const header = document.querySelector(".header");
 const menuToggle = document.getElementById("toggle-menu");
@@ -125,19 +124,25 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 updateOnScroll();
 if (menuToggle) {
+  const syncMenuState = () => {
+    menuToggle.setAttribute("aria-expanded", String(menuToggle.checked));
+  };
+  const closeMenu = () => {
+    menuToggle.checked = false;
+    syncMenuState();
+  };
+  menuToggle.addEventListener("change", syncMenuState);
   navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      menuToggle.checked = false;
-    });
+    link.addEventListener("click", closeMenu);
   });
   document.addEventListener("click", (event) => {
     if (menuToggle.checked && !event.target.closest(".header")) {
-      menuToggle.checked = false;
+      closeMenu();
     }
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      menuToggle.checked = false;
+      closeMenu();
     }
   });
 }
@@ -225,26 +230,29 @@ if (form) {
   const toLatinDigits = (value) =>
     value.replace(/[\u0660-\u0669]/g, (digit) => String(digit.charCodeAt(0) - 0x0660));
   const normalizeUrl = (value) =>
-    /^https?:\/\//i.test(value) ? value : "https://" + value;
+    /^https:\/\//i.test(value) ? value : "https://" + value;
   const isValidUrl = (value) => {
+    if (value.length > 300 || /^http:\/\//i.test(value)) return false;
     try {
-      return new URL(normalizeUrl(value)).hostname.includes(".");
+      const parsed = new URL(normalizeUrl(value));
+      return parsed.protocol === "https:" && !parsed.username && !parsed.password &&
+        parsed.hostname.includes(".") && parsed.hostname !== "localhost";
     } catch {
       return false;
     }
   };
   const validators = {
-    name: (value) => (value.length >= 2 ? "" : "من فضلك اكتب اسمك"),
+    name: (value) => (value.length >= 2 && value.length <= 100 ? "" : "من فضلك اكتب اسمك"),
     phone: (value) => {
       const digits = value.replace(/\D/g, "");
       return digits.length >= 8 && digits.length <= 15 ? "" : "رقم الموبايل غير صحيح";
     },
     email: (value) =>
-      !value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? "" : "البريد الإلكتروني غير صحيح",
-    company: (value) => (value ? "" : "اكتب اسم الشركة أو النشاط"),
+      !value || (value.length <= 160 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) ? "" : "البريد الإلكتروني غير صحيح",
+    company: (value) => (value.length >= 2 && value.length <= 120 ? "" : "اكتب اسم الشركة أو النشاط"),
     service: (value) => (value ? "" : "اختر الخدمة المطلوبة"),
     website: (value) => (!value || isValidUrl(value) ? "" : "الرابط غير صحيح"),
-    message: (value) => (value.length >= 10 ? "" : "اكتب تفاصيل أكثر عن مشروعك")
+    message: (value) => (value.length >= 10 && value.length <= 2000 ? "" : "اكتب تفاصيل أكثر عن مشروعك")
   };
   const fields = Array.from(form.elements).filter((element) => validators[element.name]);
   const showError = (field, message) => {
@@ -283,6 +291,15 @@ if (form) {
       }
     });
   });
+  const privacyConsent = form.querySelector("#contact-privacy");
+  const privacyError = form.querySelector("#contact-privacy-error");
+  if (privacyConsent && privacyError) {
+    privacyConsent.addEventListener("change", () => {
+      if (privacyConsent.checked) {
+        privacyError.textContent = "";
+      }
+    });
+  }
   const phoneField = form.elements.phone;
   phoneField.addEventListener("input", () => {
     const cleaned = toLatinDigits(phoneField.value).replace(/[^\d+\s-]/g, "");
@@ -295,44 +312,41 @@ if (form) {
     submitButton.textContent = submitLabel;
   };
   window.addEventListener("pageshow", resetButton);
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const invalidFields = fields.filter((field) => !validateField(field));
     if (invalidFields.length) {
       invalidFields[0].focus();
       return;
     }
-    const data = new FormData(form);
-    const lines = [
-      "طلب تواصل جديد من موقع Axis Media",
-      "",
-      "البيانات الشخصية",
-      "الاسم: " + getValue(data, "name"),
-      "رقم الموبايل: " + getValue(data, "phone")
-    ];
-    const email = getValue(data, "email");
-    if (email) {
-      lines.push("البريد الإلكتروني: " + email);
+    if (privacyConsent && !privacyConsent.checked) {
+      privacyError.textContent = "يجب الموافقة على إرسال بياناتك للمتابعة.";
+      privacyConsent.focus();
+      return;
     }
-    lines.push(
-      "",
-      "بيانات العمل",
-      "الشركة / النشاط: " + getValue(data, "company"),
-      "الخدمة المطلوبة: " + getValue(data, "service")
-    );
-    const website = getValue(data, "website");
-    if (website) {
-      lines.push("الموقع / الصفحة: " + normalizeUrl(website));
-    }
-    lines.push("", "تفاصيل المشروع:", getValue(data, "message"));
-    const url =
-      "https://wa.me/" +
-      WHATSAPP_NUMBER +
-      "?text=" +
-      encodeURIComponent(lines.join("\n"));
+    if (privacyError) privacyError.textContent = "";
     submitButton.disabled = true;
-    submitButton.textContent = "جاري فتح واتساب...";
-    window.location.href = url;
-    setTimeout(resetButton, 4000);
+    submitButton.textContent = "جاري إرسال الطلب...";
+    try {
+      const payload = Object.fromEntries(new FormData(form).entries());
+      if (payload.website) payload.website = normalizeUrl(String(payload.website).trim());
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error("contact_request_failed");
+      const result = await response.json();
+      if (!result.ok) throw new Error("contact_request_failed");
+      form.reset();
+      submitButton.textContent = "تم إرسال طلبك بنجاح";
+      const note = form.querySelector(".contact__note");
+      if (note) note.textContent = "وصلنا طلبك، وهنراجعه ونتواصل معك قريبًا.";
+    } catch {
+      submitButton.disabled = false;
+      submitButton.textContent = submitLabel;
+      const note = form.querySelector(".contact__note");
+      if (note) note.textContent = "تعذر إرسال الطلب حاليًا. حاول مرة أخرى لاحقًا.";
+    }
   });
 }

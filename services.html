@@ -28,51 +28,100 @@
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Axis Media","alternateName":"Axis Media Agency","url":"https://axis-media-fawn.vercel.app/","logo":"https://axis-media-fawn.vercel.app/logo.png","description":"وكالة للتسويق الرقمي والبرمجة وصناعة المحتوى والفيديو.","knowsAbout":["Digital Marketing","Paid Advertising","Social Media Management","Video Production","Video Editing","AI Content","Web Development","Search Engine Optimization"],"areaServed":"Worldwide"},{"@type":"WebSite","name":"Axis Media","url":"https://axis-media-fawn.vercel.app/","inLanguage":"ar"}]}
 </script>
 <link rel="stylesheet" href="services.css">
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1163494269433843');fbq('track','PageView');</script>
+
 </head>
 <body class="tajawal-regular">
-<canvas class="stars" aria-hidden="true"></canvas>
-<header class="header"><nav class="header__nav">
-<a href="index.html" class="header__brand"><img src="logo.png" alt="Axis Media" class="header__logo"><span class="header__name tajawal-bold">Axis Media</span></a>
-<input type="checkbox" id="toggle-menu" class="header__toggle">
+<canvas class="stars" aria-hidden="true">
+</canvas>
+<header class="header">
+<nav class="header__nav">
+<a href="index.html" class="header__brand">
+<img src="logo.png" alt="Axis Media" class="header__logo">
+<span class="header__name tajawal-bold">Axis Media</span>
+</a>
+<input type="checkbox" id="toggle-menu" class="header__toggle" aria-label="القائمة الرئيسية" aria-controls="site-menu" aria-expanded="false">
 <label for="toggle-menu" class="header__burger" aria-label="القائمة">&#9776;</label>
-<ul class="header__menu"><li><a href="index.html" class="header__link tajawal-medium">الرئيسية</a></li><li><a href="services.html" class="header__link tajawal-medium header__link--active">خدماتنا</a></li><li><a href="sectors.html" class="header__link tajawal-medium">قطاعاتنا</a></li><li><a href="about.html" class="header__link tajawal-medium">من نحن</a></li><li><a href="contact.html" class="header__link tajawal-medium">تواصل معنا</a></li></ul>
-</nav></header>
+<ul class="header__menu" id="site-menu">
+<li>
+<a href="index.html" class="header__link tajawal-medium">الرئيسية</a>
+</li>
+<li>
+<a href="services.html" class="header__link tajawal-medium header__link--active" aria-current="page">خدماتنا</a>
+</li>
+<li>
+<a href="sectors.html" class="header__link tajawal-medium">قطاعاتنا</a>
+</li>
+<li>
+<a href="about.html" class="header__link tajawal-medium">من نحن</a>
+</li>
+<li>
+<a href="contact.html" class="header__link tajawal-medium">تواصل معنا</a>
+</li>
+<li><a href="work.html" class="header__link tajawal-medium">أعمالنا</a></li>
+<li><a href="account.html" class="header__link tajawal-medium">حسابي</a></li>
+</ul>
+</nav>
+</header>
 <button class="page-close" type="button" aria-label="رجوع">&times;</button>
 <main class="main">
-<section class="soon">
-<h1 class="soon__title">Soon</h1>
-<div class="soon__bar"><div class="soon__fill"></div></div>
-<p class="soon__percent">60%</p>
+<section class="services">
+<div class="services__header">
+<h1 class="services__title">خدماتنا</h1>
+<p class="services__subtitle">حلول تسويقية ورقمية مترابطة تساعد نشاطك على بناء حضور واضح والوصول إلى عملائه.</p>
+</div>
+<div class="services__grid" id="services-grid">
+<article class="services__card">
+<span class="services__icon">01</span>
+<h2 class="services__card-title">إدارة الحملات الإعلانية والسوشيال ميديا</h2>
+<p class="services__card-text">تخطيط الحملات، إعداد المحتوى الإعلاني، متابعة النتائج، وتحسين الأداء وفق أهداف النشاط والجمهور المستهدف.</p>
+</article>
+<article class="services__card">
+<span class="services__icon">02</span>
+<h2 class="services__card-title">تصميم وبرمجة المواقع</h2>
+<p class="services__card-text">تصميم وتطوير مواقع متجاوبة وسهلة الاستخدام تعرض خدماتك بوضوح وتدعم تجربة عملائك.</p>
+</article>
+<article class="services__card">
+<span class="services__icon">03</span>
+<h2 class="services__card-title">إنتاج الفيديو والمونتاج</h2>
+<p class="services__card-text">إعداد وتحرير الفيديوهات والمحتوى القصير بما يناسب هوية العلامة التجارية ومنصات النشر.</p>
+</article>
+<article class="services__card">
+<span class="services__icon">04</span>
+<h2 class="services__card-title">محتوى الذكاء الاصطناعي</h2>
+<p class="services__card-text">تطوير أفكار ومشاهد ومحتوى بصري باستخدام أدوات الذكاء الاصطناعي مع مراجعة المخرجات قبل استخدامها.</p>
+</article>
+<article class="services__card">
+<span class="services__icon">05</span>
+<h2 class="services__card-title">الهوية البصرية وتصميم UX/UI</h2>
+<p class="services__card-text">تنظيم العناصر البصرية وتصميم واجهات واضحة ومتناسقة تعكس شخصية المشروع وتسهّل الاستخدام.</p>
+</article>
+<article class="services__card">
+<span class="services__icon">06</span>
+<h2 class="services__card-title">تحسين محركات البحث SEO</h2>
+<p class="services__card-text">تحسين أساسيات الموقع وبنية الصفحات والعناوين والمحتوى لدعم قابلية الفهرسة والظهور في البحث.</p>
+</article>
+</div>
+<div class="services__footer-cta">
+<p>هل تحتاج إلى خدمة مخصصة لمشروعك؟</p>
+<a href="contact.html">تواصل معنا</a>
+</div>
 </section>
 </main>
-<footer class="footer"><div class="footer__container">
-<div class="footer__brand"><a href="index.html" class="footer__logo"><img src="logo.png" alt="Axis Media" class="footer__logo-img"><span>Axis Media</span></a>
-<p class="footer__description">وكالة للتسويق الرقمي والبرمجة وصناعة المحتوى والفيديو، نساعد الشركات والعلامات التجارية على بناء حضور رقمي وتحقيق نمو أعمالها.</p></div>
-<div class="footer__group"><h3 class="footer__title tajawal-bold">روابط سريعة</h3><ul class="footer__list">
-<li><a href="index.html" class="footer__link">الرئيسية</a></li>
-<li><a href="services.html" class="footer__link">خدماتنا</a></li>
-<li><a href="sectors.html" class="footer__link">قطاعاتنا</a></li>
-<li><a href="work.html" class="footer__link">أعمالنا</a></li>
-<li><a href="about.html" class="footer__link">من نحن</a></li>
-<li><a href="contact.html" class="footer__link">تواصل معنا</a></li>
-</ul></div>
-<div class="footer__group"><h3 class="footer__title tajawal-bold">خدماتنا</h3><ul class="footer__list">
-<li><a href="services.html" class="footer__link">إدارة الحملات الإعلانية</a></li>
-<li><a href="services.html" class="footer__link">تصميم وبرمجة المواقع</a></li>
-<li><a href="services.html" class="footer__link">إنتاج الفيديو والمونتاج</a></li>
-<li><a href="services.html" class="footer__link">محتوى الذكاء الاصطناعي</a></li>
-<li><a href="services.html" class="footer__link">تحسين محركات البحث SEO</a></li>
-</ul></div>
-<div class="footer__group"><h3 class="footer__title tajawal-bold">تواصل معنا</h3>
-<p class="footer__info">نعمل مع الشركات والعلامات التجارية من مختلف الأسواق.</p>
-<div class="footer__socials">
-<a href="https://www.facebook.com/share/1GipjRVeQr/" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="فيسبوك"><svg class="footer__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
-<a href="contact.html" class="footer__social" aria-label="تواصل معنا"><svg class="footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
-</div></div>
-</div>
-<div class="footer__bottom"><p class="footer__copyright">&copy; 2026 Axis Media. جميع الحقوق محفوظة.</p>
-<p class="footer__copyright">Designed and developed by Ahmed Birgas</p></div></footer>
+<footer class="site-footer">
+<p>© 2026 Axis Media. جميع الحقوق محفوظة.</p>
+<p>Designed &amp; Developed by Ahmed Birgas</p>
+<a class="site-footer__privacy" href="privacy.html">سياسة الخصوصية</a>
+</footer>
+
+
+
+
+
+
+
+<script src="supabase-js.js"></script>
+<script src="supabase-config.js"></script>
+<script src="content.js"></script>
 <script src="index.js"></script>
 </body>
 </html>

@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#050505;color:#f5f5f5;font-family:"Tajawal",sans-serif;line-height:1.7}
+button,input{font:inherit}
+[hidden]{display:none!important}
+.account-shell{width:min(100% - 32px,520px);margin:0 auto;padding:34px 0 60px}
+.account-brand{display:block;width:max-content;margin:0 auto 28px;font-weight:800;letter-spacing:.12em;direction:ltr}
+.account-card{padding:clamp(22px,5vw,38px);border:1px solid #292929;border-radius:14px;background:#0b0b0b}
+.account-heading{margin-bottom:26px}
+.account-heading>span{font-size:.72rem;letter-spacing:.2em;color:#999}
+.account-heading h1{margin:8px 0;font-size:clamp(1.6rem,5vw,2.2rem)}
+.account-heading p{margin:0;color:#aaa}
+.account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.account-tab{min-height:44px;border:1px solid #333;border-radius:7px;background:#101010;color:#ccc;cursor:pointer}
+.account-tab.is-active{background:#fff;color:#000;border-color:#fff}
+.account-form{display:grid;gap:10px}
+.account-form label{margin-top:7px;color:#ccc;font-size:.93rem}
+.account-form input{width:100%;min-height:48px;padding:10px 13px;border:1px solid #353535;border-radius:7px;background:#050505;color:#fff;outline:none}
+.account-form input:focus{border-color:#fff}
+.account-button{min-height:47px;margin-top:12px;padding:10px 20px;border:1px solid #fff;border-radius:7px;background:#fff;color:#000;font-weight:700;cursor:pointer}
+.account-button:hover{background:transparent;color:#fff}
+.account-button:disabled{opacity:.55;cursor:not-allowed}
+.account-button--secondary{background:transparent;color:#fff;border-color:#444}
+.account-hint{margin:0;color:#888;font-size:.83rem}
+.account-message{min-height:26px;margin:16px 0 0;color:#ccc}
+.account-session{text-align:center;padding:20px 0}
+.account-session h2{margin:0 0 8px}
+.account-session p{color:#aaa;overflow-wrap:anywhere}
+.account-back{display:block;margin-top:20px;text-align:center;color:#aaa;text-decoration:none}
+.account-back:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.account-reset{border:0;background:transparent;color:#bbb;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+.account-reset:disabled{opacity:.5;cursor:not-allowed}
